@@ -9,7 +9,7 @@ const PUBLIC_DIST_DIR = ".next-public";
 
 function cleanEnv(extra) {
   const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1", ...extra };
-  for (const key of ["SITE_PUBLIC", "NEXT_DIST_DIR", "SITE_USER", "SITE_PASSWORD", "SITE_PUBLIC_AT_BUILD"]) {
+  for (const key of ["SITE_PUBLIC", "NEXT_DIST_DIR", "SITE_USER", "SITE_PASSWORD", "SITE_PUBLIC_AT_BUILD", "NEXT_PUBLIC_CONTACT_EMAIL", "NEXT_PUBLIC_CONTACT_URL"]) {
     if (!(key in extra)) delete env[key];
   }
   return env;
@@ -76,6 +76,8 @@ await withServer({ user, password }, async (request) => {
     assert.match(html, /<nav[^>]+aria-label="メインナビゲーション"/);
     assert.ok(html.includes(`href="https://florigen.ai${path}"`));
     assert.match(html, /生育観測/);
+    // No contact settings in CI: the contact section and its nav link must not render.
+    assert.doesNotMatch(html, /id="contact"|href="#contact"|mailto:/);
     assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
     assert.match(html, /<meta property="og:image" content="https:\/\/florigen.ai\/og-image.png"/);
   }

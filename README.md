@@ -44,6 +44,7 @@ PRとmain更新時にGitHub Actionsで同じ検証を行います。画面変更
 | タイトル・description・canonical等 | `src/components/SiteHead.js` と各ページのprops |
 | 認証 | `src/proxy.js` / `src/lib/basic-auth.mjs` |
 | 公開・非公開の切替、sitemap・robots.txt | `src/lib/site-mode.mjs` / `src/lib/seo-files.mjs` |
+| 問い合わせ先の表示 | `src/components/SiteContact.js` / `src/lib/contact.mjs`（宛先は環境変数） |
 
 研究構想と検証済みの成果を区別し、内容を確認した際に `updatedAt` を更新します。リポジトリへのリンク追加時には公開状態を確認してください。共同研究先・機関への所属・実証成果は、確定して公開可能になったものを掲載します。
 
@@ -67,6 +68,17 @@ PRとmain更新時にGitHub Actionsで同じ検証を行います。画面変更
 OGP画像 `public/og-image.png`（1200×630、`florigen-logo-hero-dark-bg.svg` を背景色 `#0a0f0a` 上に配置）と `og:image`・`twitter:card` はどちらの設定でも出力します。非公開に戻すときは `SITE_PUBLIC` を削除して再デプロイします。
 
 このリポジトリのCIは検証のみを担当し、デプロイ設定や本番の環境変数は管理していません。スモークテストは非公開ビルドに加えて、公開設定のビルドを `.next-public/` に作って確認します。
+
+## 問い合わせ先
+
+問い合わせ先はコードに書かず、ビルド時の環境変数で設定します。どちらも未設定（または不正な値）の場合、問い合わせ欄とメニューの「Contact」は表示されません。
+
+| 変数 | 内容 |
+| --- | --- |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | 表示するメールアドレス（`mailto:` リンク） |
+| `NEXT_PUBLIC_CONTACT_URL` | 外部の問い合わせページ（`https://` のみ） |
+
+設定すると全ページのフッター直前に問い合わせ欄が表示され、メニューの「Contact」から1クリックで移動できます（宛先まで2クリック以内）。`NEXT_PUBLIC_` 変数はブラウザへ配信されるコードに埋め込まれるため、公開してよい宛先だけを設定してください。変更後は再ビルドが必要です。
 
 ## 依存関係の保守
 

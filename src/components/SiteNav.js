@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CONTACT_LINKS } from "../lib/contact.mjs";
 import styles from "./SiteNav.module.css";
 
 const links = [
@@ -24,6 +25,8 @@ export default function SiteNav({ roadmap = false }) {
               {label}
             </Link>
           ))}
+          {/* Every page renders SiteContact, so this anchor stays on the current page. */}
+          {CONTACT_LINKS.length > 0 && <a href="#contact">Contact</a>}
         </div>
       </nav>
     </>
