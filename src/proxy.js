@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { isAuthorized } from "./lib/basic-auth.mjs";
+import { SITE_PUBLIC } from "./lib/site-mode.mjs";
 
 export function proxy(request) {
+  // Opt-in only: set SITE_PUBLIC=true at build time to publish the site.
+  if (SITE_PUBLIC) return NextResponse.next();
+
   if (isAuthorized(request.headers.get("authorization"), process.env.SITE_USER, process.env.SITE_PASSWORD)) {
     const response = NextResponse.next();
     response.headers.set("Cache-Control", "private, no-store");
