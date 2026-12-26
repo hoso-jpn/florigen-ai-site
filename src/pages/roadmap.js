@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteHead from "../components/SiteHead";
+import SiteContact from "../components/SiteContact";
 import SiteNav from "../components/SiteNav";
 import { phases, currentStatus, updatedAt } from "../data/research";
 
@@ -312,6 +313,8 @@ export default function RoadmapPage() {
             <Link href="/" style={s.backLink}>← トップページへ戻る</Link>
           </div>
         </main>
+
+        <SiteContact />
 
         {/* Footer */}
         <footer style={{ borderTop: `1px solid ${COLORS.border}` }}>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SiteHead from "../components/SiteHead";
+import SiteContact from "../components/SiteContact";
 import SiteNav from "../components/SiteNav";
 import { phases, currentStatus, publicProjects, updatedAt } from "../data/research";
 
@@ -531,6 +532,8 @@ export default function FlorigenSite() {
           </Section>
 
         </main>
+
+        <SiteContact />
 
         {/* Footer */}
         <footer style={{ borderTop: `1px solid ${COLORS.border}`, marginTop: "80px" }}>
