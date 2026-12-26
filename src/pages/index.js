@@ -475,7 +475,7 @@ export default function FlorigenSite() {
             </div>
             <p style={{ ...s.phaseDesc, marginTop: "24px" }}>
               再現可能なコード・公開データの解析・技術文書を共有します。
-              顧客データ・独自のSNPパネル・事業上の機密情報は公開対象に含めません。
+              公開データ以外（提供を受けたデータや未公開のデータ）は公開対象に含めません。
             </p>
             <div style={s.tagCloud}>
               {researchAreas.map((a) => (
