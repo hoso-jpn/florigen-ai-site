@@ -46,7 +46,7 @@ const password = `test:${randomUUID()}`;
 const authorization = `Basic ${Buffer.from(`${user}:${password}`).toString("base64")}`;
 
 await withServer({ user, password }, async (request) => {
-  for (const path of ["/", "/roadmap", "/api/hello", "/favicon.ico-private", "/_next/static-private", "/_next/image-private", "/florigen-app-icon.svg"]) {
+  for (const path of ["/", "/roadmap", "/api/unknown", "/favicon.ico-private", "/_next/static-private", "/_next/image-private", "/florigen-app-icon.svg"]) {
     const response = await request(path);
     assert.equal(response.status, 401, path);
     assert.match(response.headers.get("www-authenticate"), /^Basic /);
@@ -66,6 +66,9 @@ await withServer({ user, password }, async (request) => {
     assert.match(html, /<nav[^>]+aria-label="メインナビゲーション"/);
     assert.ok(html.includes(`href="https://florigen.ai${path}"`));
     assert.match(html, /生育観測/);
+  }
+  for (const removed of ["/api/hello", "/next.svg", "/vercel.svg"]) {
+    assert.equal((await request(removed, authorization)).status, 404, removed);
   }
   assert.equal((await request("/favicon.ico")).status, 200);
   assert.equal((await request("/florigen-app-icon.svg", authorization)).status, 200);
