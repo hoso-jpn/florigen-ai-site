@@ -10,11 +10,18 @@ export default function SiteContact() {
         <h2 id="contact-heading" className={styles.title}>お問い合わせ</h2>
         <p className={styles.desc}>研究内容・公開コード・技術検証についてのご連絡はこちらからお願いします。</p>
         <ul className={styles.links}>
-          {CONTACT_LINKS.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}>
-                {link.label}{link.external ? " ↗" : ""}
-              </a>
+          {CONTACT_LINKS.map((item) => (
+            <li key={item.kind}>
+              {item.kind === "email" ? (
+                <>
+                  <span className={styles.email}>{item.label}</span>
+                  <span className={styles.hint}>{item.hint}</span>
+                </>
+              ) : (
+                <a href={item.href} target="_blank" rel="noreferrer">
+                  {item.label} ↗
+                </a>
+              )}
             </li>
           ))}
         </ul>
