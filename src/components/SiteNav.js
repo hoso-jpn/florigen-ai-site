@@ -4,11 +4,11 @@ import { CONTACT_LINKS } from "../lib/contact.mjs";
 import styles from "./SiteNav.module.css";
 
 const links = [
-  ["/#status", "現状"],
-  ["/#mission", "目指すこと"],
-  ["/roadmap", "ロードマップ"],
-  ["/#research", "研究"],
-  ["/#about", "プロフィール"],
+  ["/#status", "Status"],
+  ["/#mission", "Mission"],
+  ["/roadmap", "Roadmap"],
+  ["/#research", "Research"],
+  ["/#about", "About"],
 ];
 
 export default function SiteNav({ roadmap = false }) {
@@ -25,8 +25,9 @@ export default function SiteNav({ roadmap = false }) {
               {label}
             </Link>
           ))}
+          <a href="https://blog.florigen.ai/" target="_blank" rel="noreferrer">Blog</a>
           {/* Every page renders SiteContact, so this anchor stays on the current page. */}
-          {CONTACT_LINKS.length > 0 && <a href="#contact">お問い合わせ</a>}
+          {CONTACT_LINKS.length > 0 && <a href="#contact">Contact</a>}
         </div>
       </nav>
     </>

@@ -78,6 +78,9 @@ await withServer({ user, password }, async (request) => {
     assert.match(html, /<html[^>]+lang="ja"/);
     assert.match(html, /id="main-content"/);
     assert.match(html, /<nav[^>]+aria-label="メインナビゲーション"/);
+    // The menu stays in English and links to the blog.
+    assert.ok(html.includes('href="https://blog.florigen.ai/" target="_blank" rel="noreferrer">Blog</a>'));
+    assert.ok(html.includes(">Status</a>"));
     assert.ok(html.includes(`href="https://florigen.ai${path}"`));
     assert.match(html, /生育観測/);
     if (path === "/") assert.match(html, /育種ゲノムデータを解析の前に点検する診断/);
