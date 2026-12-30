@@ -319,7 +319,7 @@ export default function FlorigenSite() {
     <>
       <SiteHead
         title="Florigen AI — 農業Physical AIと育種研究"
-        description="小豆の生育観測・記録を入口に、Offline-firstな農業Physical AIと再現可能なゲノム解析を研究する個人プロジェクト。"
+        description="小豆の生育観測・記録を入口に、Offline-firstな農業Physical AIと再現可能なゲノム解析を研究する個人プロジェクト。最初の取り組みとして、育種ゲノムデータの点検を準備しています。"
       />
 
       <div style={s.page}>
@@ -373,6 +373,9 @@ export default function FlorigenSite() {
             </p>
             <p style={s.heroDesc}>
               最初の目標は、小豆の生育段階を自動で観測・記録し、育種家の日々の観察を支えることです。
+            </p>
+            <p style={s.heroDesc}>
+              最初の取り組みとして、育種ゲノムデータを解析の前に点検する診断を準備しています。
             </p>
           </div>
 
