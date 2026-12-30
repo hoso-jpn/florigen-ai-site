@@ -16,5 +16,13 @@ export function resolveGiscusConfig(category, categoryId) {
   return { repo: GISCUS_REPO, repoId: GISCUS_REPO_ID, category: name, categoryId: id, term: GISCUS_TERM };
 }
 
+const NOTICE = "この欄は公開の質問・コメント用です。書いた内容は誰でも読めます。投稿にはGitHubアカウントが必要です。";
+const PRIVATE_NOTE = "非公開のご相談はお問い合わせフォームからお願いします。";
+
+// The private-enquiry sentence appears only when the contact form is configured.
+export function commentsNotice(hasContactForm) {
+  return hasContactForm ? NOTICE + PRIVATE_NOTE : NOTICE;
+}
+
 // Direct references so Next.js inlines the build-time values.
 export const GISCUS_CONFIG = resolveGiscusConfig(process.env.NEXT_PUBLIC_GISCUS_CATEGORY, process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID);

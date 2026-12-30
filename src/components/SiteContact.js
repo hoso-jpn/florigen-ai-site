@@ -12,16 +12,9 @@ export default function SiteContact() {
         <ul className={styles.links}>
           {CONTACT_LINKS.map((item) => (
             <li key={item.kind}>
-              {item.kind === "email" ? (
-                <>
-                  <span className={styles.email}>{item.label}</span>
-                  <span className={styles.hint}>{item.hint}</span>
-                </>
-              ) : (
-                <a href={item.href} target="_blank" rel="noreferrer">
-                  {item.label} ↗
-                </a>
-              )}
+              <a href={item.href} target="_blank" rel="noreferrer">
+                {item.label} ↗
+              </a>
             </li>
           ))}
         </ul>

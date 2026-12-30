@@ -1,38 +1,22 @@
-// Contact items come only from build-time settings (see .env.example).
-// The email address is never rendered as written: next.config.mjs turns it into
-// a display form ("name [at] example.org") at build time, so the original
-// address does not reach HTML, client bundles or page data.
-const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+// The contact section links only to an external contact form (see .env.example).
+// No email address is ever rendered: CONTACT_EMAIL and NEXT_PUBLIC_CONTACT_EMAIL
+// are not read anywhere, so a leftover value in the hosting settings shows nothing.
+export const CONTACT_FORM_LABEL = "お問い合わせフォーム";
 
-export const EMAIL_AT = " [at] ";
-export const EMAIL_HINT = "[at] を @ に置き換えて送ってください。";
-
-// Used by next.config.mjs at build time. Returns "" for missing or invalid values.
-export function emailDisplay(email) {
-  const address = typeof email === "string" ? email.trim() : "";
-  if (address.length > 254 || !EMAIL.test(address)) return "";
-  return address.replace("@", EMAIL_AT);
-}
-
-export function contactLinks(display, url) {
-  const items = [];
-  const text = typeof display === "string" ? display.trim() : "";
-  if (text && text.includes(EMAIL_AT.trim()) && !text.includes("@")) {
-    items.push({ kind: "email", label: text, hint: EMAIL_HINT });
-  }
+export function contactLinks(url) {
   const page = typeof url === "string" ? url.trim() : "";
-  if (page) {
-    try {
-      const parsed = new URL(page);
-      if (parsed.protocol === "https:" && !parsed.username && !parsed.password) {
-        items.push({ kind: "link", href: parsed.href, label: "お問い合わせフォーム" });
-      }
-    } catch {
-      // Ignore values that are not absolute URLs.
+  if (!page) return [];
+  try {
+    const parsed = new URL(page);
+    if (parsed.protocol === "https:" && !parsed.username && !parsed.password) {
+      return [{ kind: "link", href: parsed.href, label: CONTACT_FORM_LABEL }];
     }
+  } catch {
+    // Ignore values that are not absolute URLs.
   }
-  return items;
+  return [];
 }
 
-// Direct references so Next.js inlines the build-time values.
-export const CONTACT_LINKS = contactLinks(process.env.CONTACT_EMAIL_DISPLAY_AT_BUILD, process.env.NEXT_PUBLIC_CONTACT_URL);
+// Direct reference so Next.js inlines the build-time value.
+export const CONTACT_LINKS = contactLinks(process.env.NEXT_PUBLIC_CONTACT_URL);
+export const HAS_CONTACT_FORM = CONTACT_LINKS.length > 0;
