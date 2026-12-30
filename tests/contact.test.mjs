@@ -1,40 +1,30 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { contactLinks, emailDisplay, EMAIL_HINT } from "../src/lib/contact.mjs";
+import { contactLinks } from "../src/lib/contact.mjs";
+import { commentsNotice } from "../src/lib/giscus.mjs";
 
-test("nothing is rendered when no contact is configured", () => {
+const FORM = { kind: "link", label: "お問い合わせフォーム" };
+
+test("nothing is rendered when no contact form is configured", () => {
   for (const value of [undefined, null, "", "   "]) {
-    assert.deepEqual(contactLinks(value, value), []);
-    assert.equal(emailDisplay(value), "");
+    assert.deepEqual(contactLinks(value), []);
   }
 });
 
-test("a valid email is shown only in its [at] form, without a link", () => {
-  assert.equal(emailDisplay(" someone@example.org "), "someone [at] example.org");
-  assert.deepEqual(contactLinks(emailDisplay("someone@example.org"), undefined), [
-    { kind: "email", label: "someone [at] example.org", hint: EMAIL_HINT },
-  ]);
-});
-
-test("a raw address passed as the display value is not shown", () => {
-  assert.deepEqual(contactLinks("someone@example.org", undefined), []);
-});
-
-test("invalid or unsafe email values are ignored", () => {
-  for (const value of ["someone", "someone@", "@example.org", "a b@example.org", "someone@example", "x@example.org?cc=y@example.org", "javascript:alert(1)", "<a@example.org>"]) {
-    assert.equal(emailDisplay(value), "", value);
+test("Google Forms addresses are accepted", () => {
+  for (const url of ["https://forms.gle/AbCdEf123", "https://docs.google.com/forms/d/e/1FAIpQLSexample/viewform"]) {
+    assert.deepEqual(contactLinks(` ${url} `), [{ ...FORM, href: url }]);
   }
 });
 
 test("only https contact pages without credentials are linked", () => {
-  assert.deepEqual(contactLinks(undefined, "https://forms.example.org/contact"), [
-    { kind: "link", href: "https://forms.example.org/contact", label: "お問い合わせフォーム" },
-  ]);
-  for (const value of ["http://forms.example.org/contact", "javascript:alert(1)", "/contact", "https://user:pass@example.org/", "not a url"]) {
-    assert.deepEqual(contactLinks(undefined, value), [], value);
+  for (const value of ["http://forms.example.org/contact", "javascript:alert(1)", "/contact", "https://user:pass@example.org/", "not a url", "mailto:someone@example.org"]) {
+    assert.deepEqual(contactLinks(value), [], value);
   }
 });
 
-test("email and contact page can be shown together", () => {
-  assert.equal(contactLinks(emailDisplay("someone@example.org"), "https://forms.example.org/contact").length, 2);
+test("the comment notice points to the form only when the form exists", () => {
+  assert.ok(commentsNotice(true).endsWith("非公開のご相談はお問い合わせフォームからお願いします。"));
+  assert.ok(!commentsNotice(false).includes("非公開"));
+  assert.ok(!commentsNotice(true).includes("メール"));
 });

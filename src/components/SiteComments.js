@@ -1,11 +1,10 @@
 import Script from "next/script";
-import { GISCUS_CONFIG } from "../lib/giscus.mjs";
+import { HAS_CONTACT_FORM } from "../lib/contact.mjs";
+import { commentsNotice, GISCUS_CONFIG } from "../lib/giscus.mjs";
 import styles from "./SiteContact.module.css";
 
-export const COMMENTS_NOTICE =
-  "この欄は公開の質問・コメント用です。書いた内容は誰でも読めます。投稿にはGitHubアカウントが必要です。非公開のご相談はメールでお願いします。";
 
-export default function SiteComments({ config = GISCUS_CONFIG }) {
+export default function SiteComments({ config = GISCUS_CONFIG, hasContactForm = HAS_CONTACT_FORM }) {
   if (!config) return null;
   return (
     <section id="comments" className={styles.contact} aria-labelledby="comments-heading">
@@ -13,7 +12,7 @@ export default function SiteComments({ config = GISCUS_CONFIG }) {
         <div className={styles.label}>— COMMENTS</div>
         <h2 id="comments-heading" className={styles.title}>質問・コメント</h2>
         <p className={styles.desc}>
-          {COMMENTS_NOTICE}{" "}
+          {commentsNotice(hasContactForm)}{" "}
           <a href={`https://github.com/${config.repo}/discussions`} className={styles.inlineLink}>
             GitHub Discussionsで見る
           </a>
