@@ -141,6 +141,12 @@ await withServer({ user: "", password: "" }, async (request) => {
     if (path === "/") {
       // The hero's main button leads to the collaboration topics, just above the form.
       assert.ok(html.includes('href="#collaboration"'));
+      // The broader theme: four research projects side by side, and research highlights in ABOUT.
+      for (const name of ["小豆の生育観測", "夜間の形質評価", "遺伝子型と環境の相互作用の解明", "育種ゲノムデータの点検と解析"]) assert.ok(html.includes(name), name);
+      assert.ok(html.includes("主な研究実績"));
+      assert.ok(!html.includes("FIRST GOAL"));
+      // The collaboration section opens the form itself, in a new tab.
+      assert.match(html, /ご相談は<a href="https:\/\/forms\.gle\/smokeTestForm"[^>]*target="_blank"/);
       assert.ok(html.includes("共同研究・技術検証を相談する"));
       assert.match(html, /id="about"[\s\S]*id="collaboration"[\s\S]*id="contact"/);
       assert.match(html, /id="comments"/);
