@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SiteHead from "../components/SiteHead";
+import SiteContact from "../components/SiteContact";
 import SiteNav from "../components/SiteNav";
 import { phases, currentStatus, publicProjects, updatedAt } from "../data/research";
 
@@ -318,7 +319,7 @@ export default function FlorigenSite() {
     <>
       <SiteHead
         title="Florigen AI — 農業Physical AIと育種研究"
-        description="小豆の生育観測・記録を入口に、Offline-firstな農業Physical AIと再現可能なゲノム解析を研究する個人プロジェクト。"
+        description="小豆の生育観測・記録を入口に、Offline-firstな農業Physical AIと再現可能なゲノム解析を研究する個人プロジェクト。最初の取り組みとして、育種ゲノムデータの点検を準備しています。"
       />
 
       <div style={s.page}>
@@ -372,6 +373,9 @@ export default function FlorigenSite() {
             </p>
             <p style={s.heroDesc}>
               最初の目標は、小豆の生育段階を自動で観測・記録し、育種家の日々の観察を支えることです。
+            </p>
+            <p style={s.heroDesc}>
+              最初の取り組みとして、育種ゲノムデータを解析の前に点検する診断を準備しています。
             </p>
           </div>
 
@@ -475,7 +479,7 @@ export default function FlorigenSite() {
             </div>
             <p style={{ ...s.phaseDesc, marginTop: "24px" }}>
               再現可能なコード・公開データの解析・技術文書を共有します。
-              顧客データ・独自のSNPパネル・事業上の機密情報は公開対象に含めません。
+              公開データ以外（提供を受けたデータや未公開のデータ）は公開対象に含めません。
             </p>
             <div style={s.tagCloud}>
               {researchAreas.map((a) => (
@@ -531,6 +535,8 @@ export default function FlorigenSite() {
           </Section>
 
         </main>
+
+        <SiteContact />
 
         {/* Footer */}
         <footer style={{ borderTop: `1px solid ${COLORS.border}`, marginTop: "80px" }}>

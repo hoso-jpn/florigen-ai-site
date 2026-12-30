@@ -1,5 +1,5 @@
 // Public research outline. Status describes work in progress, not validated results.
-export const updatedAt = "2026-09-21";
+export const updatedAt = "2026-12-26";
 
 export const phases = [
   { num: "01", title: "生育観測・記録の基盤", en: "Observation Baseline", status: "準備・整備中", desc: "小豆の出芽・開花・成熟を対象に、観測項目、画像取得条件、人による記録との比較方法を定める。公開データ解析とローカルAIの実行環境を整備する。" },
@@ -16,7 +16,7 @@ export const currentStatus = [
 ];
 
 export const publicProjects = [
-  { name: "adzuki-snp-pipeline", description: "小豆のシーケンスデータからSNP解析へつなぐパイプライン。" },
-  { name: "adzuki-gwas-analysis", description: "小豆の遺伝子型・形質データを用いたGWAS解析。" },
-  { name: "genomic-prediction-resnet-hybrid", description: "ゲノム予測モデルの比較と再現性を検証する研究コード。" },
+  { name: "crop-variant-pipeline", description: "二倍体作物の変異検出とGSパネル作成のパイプライン。小豆の公開データで検証。" },
+  { name: "crop-gwas-evidence", description: "二倍体作物のGWASエビデンス整理とマーカー評価。" },
+  { name: "crop-genomic-selection", description: "ゲノム予測モデルの比較と再現性を検証する研究コード。" },
 ];
