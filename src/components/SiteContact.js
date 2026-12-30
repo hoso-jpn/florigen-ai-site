@@ -18,6 +18,7 @@ export default function SiteContact() {
             </li>
           ))}
         </ul>
+        <p className={styles.note}>未公開のデータ、個人情報、秘密情報は書かないでください。</p>
       </div>
     </section>
   );

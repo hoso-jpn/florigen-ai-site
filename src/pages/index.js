@@ -461,7 +461,7 @@ export default function FlorigenSite() {
             <p style={s.phaseDesc}>更新日: <time dateTime={updatedAt}>{updatedAt}</time></p>
             <div style={s.statusBlock} className="status-block">
               <p style={{ fontSize: "14px", color: COLORS.textMuted, lineHeight: 1.9, marginBottom: "20px" }}>
-                Florigen AIは個人の研究・技術検証プロジェクトです。現在は研究計画と解析基盤の整備を進めています。
+                Florigen AIは個人の研究・技術検証プロジェクトです。現在は研究計画と解析基盤の整備を進めています。所属先の業務とは別の、個人の活動です。
               </p>
               <h3 style={s.statusHeading}>公開済み</h3>
               {publishedWork.map((item) => (
@@ -635,6 +635,9 @@ export default function FlorigenSite() {
                 </div>
               ))}
             </div>
+            <p style={{ ...s.phaseDesc, fontSize: "14px", marginTop: "16px", maxWidth: "560px" }}>
+              現在は、情報交換と、公開データ・公開コードを使う技術検証のご相談を受けています。有償の業務はまだ受け付けていません。
+            </p>
             {HAS_CONTACT_FORM ? (
               <p style={{ ...s.phaseDesc, fontSize: "14px", marginTop: "16px" }}>
                 ご相談は<a href={CONTACT_LINKS[0].href} style={{ color: COLORS.greenBright }} target="_blank" rel="noreferrer">お問い合わせフォーム ↗</a>からお願いします。
