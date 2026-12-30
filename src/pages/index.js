@@ -495,7 +495,7 @@ export default function FlorigenSite() {
             <h2 style={s.sectionTitle}>共同研究・技術検証に向けた準備を進めています</h2>
             <p style={s.sectionDesc}>
               Florigen AIは研究開発プロジェクトです。
-              大学・研究機関・公設試験場・農業関連企業との共同研究・技術検証を見据え、
+              大学・研究機関・農業関連企業との共同研究・技術検証を見据え、
               生育観測・記録と育種評価をつなぐ研究計画を具体化しています。
             </p>
           </Section>
