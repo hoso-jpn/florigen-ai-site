@@ -77,6 +77,7 @@ OGP画像 `public/og-image.png`（1200×630、`florigen-logo-hero-dark-bg.svg` �
 | --- | --- |
 | `CONTACT_EMAIL` | 問い合わせ先のメールアドレス。画面には `@` を ` [at] ` に置き換えた形だけを出し、`mailto:` リンクは付けない（ブラウザへ送るのは置き換えた形だけ）。古い `NEXT_PUBLIC_CONTACT_EMAIL` も読むが、`CONTACT_EMAIL` へ移す |
 | `NEXT_PUBLIC_CONTACT_URL` | 外部の問い合わせページ（`https://` のみ） |
+| `NEXT_PUBLIC_GISCUS_CATEGORY` / `NEXT_PUBLIC_GISCUS_CATEGORY_ID` | トップのコメント欄（giscus）。両方そろったときだけ表示する。手順は [docs/giscus.md](docs/giscus.md) |
 
 設定すると全ページのフッター直前に問い合わせ欄が表示され、メニューの「Contact」から1クリックで移動できます（宛先まで2クリック以内）。`NEXT_PUBLIC_` 変数はブラウザへ配信されるコードに埋め込まれるため、公開してよい宛先だけを設定してください。変更後は再ビルドが必要です。
 

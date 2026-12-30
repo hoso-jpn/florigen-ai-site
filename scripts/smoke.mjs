@@ -12,7 +12,7 @@ const CONTACT_FIXTURE = "smoke-contact@example.org";
 
 function cleanEnv(extra) {
   const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1", ...extra };
-  for (const key of ["SITE_PUBLIC", "NEXT_DIST_DIR", "SITE_USER", "SITE_PASSWORD", "SITE_PUBLIC_AT_BUILD", "CONTACT_EMAIL", "NEXT_PUBLIC_CONTACT_EMAIL", "NEXT_PUBLIC_CONTACT_URL"]) {
+  for (const key of ["SITE_PUBLIC", "NEXT_DIST_DIR", "SITE_USER", "SITE_PASSWORD", "SITE_PUBLIC_AT_BUILD", "CONTACT_EMAIL", "NEXT_PUBLIC_CONTACT_EMAIL", "NEXT_PUBLIC_CONTACT_URL", "NEXT_PUBLIC_GISCUS_CATEGORY", "NEXT_PUBLIC_GISCUS_CATEGORY_ID"]) {
     if (!(key in extra)) delete env[key];
   }
   return env;
@@ -82,6 +82,8 @@ await withServer({ user, password }, async (request) => {
     if (path === "/") assert.match(html, /育種ゲノムデータを解析の前に点検する診断/);
     // No contact settings in CI: the contact section and its nav link must not render.
     assert.doesNotMatch(html, /id="contact"|href="#contact"|mailto:/);
+    // No giscus settings in CI: no comment section and no third-party script.
+    assert.doesNotMatch(html, /id="comments"|giscus\.app/);
     assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
     assert.match(html, /<meta property="og:image" content="https:\/\/florigen.ai\/og-image.png"/);
   }
@@ -105,7 +107,7 @@ await withServer({ user, password }, async (request) => {
 
 // Public variant: build with SITE_PUBLIC=true into a separate directory.
 const build = spawn(process.execPath, ["node_modules/next/dist/bin/next", "build"], {
-  env: cleanEnv({ SITE_PUBLIC: "true", NEXT_DIST_DIR: PUBLIC_DIST_DIR, NEXT_PUBLIC_CONTACT_EMAIL: CONTACT_FIXTURE }),
+  env: cleanEnv({ SITE_PUBLIC: "true", NEXT_DIST_DIR: PUBLIC_DIST_DIR, NEXT_PUBLIC_CONTACT_EMAIL: CONTACT_FIXTURE, NEXT_PUBLIC_GISCUS_CATEGORY: "Q&A", NEXT_PUBLIC_GISCUS_CATEGORY_ID: "DIC_kwDOsmokeTest" }),
   stdio: ["ignore", "pipe", "pipe"],
 });
 let buildLogs = "";
@@ -130,6 +132,14 @@ await withServer({ user: "", password: "" }, async (request) => {
     assert.ok(html.includes("[at] を @ に置き換えて送ってください。"), path);
     assert.doesNotMatch(html, /mailto:/, path);
     assert.ok(!html.includes(CONTACT_FIXTURE), path);
+    // The comment section, with its public-only notice, is on the top page only.
+    if (path === "/") {
+      assert.match(html, /id="comments"/);
+      assert.ok(html.includes("書いた内容は誰でも読めます。"));
+      assert.ok(html.includes("https://github.com/hoso-jpn/florigen-ai-site/discussions"));
+    } else {
+      assert.doesNotMatch(html, /id="comments"/, path);
+    }
   }
   const sitemap = await request("/sitemap.xml");
   assert.equal(sitemap.status, 200);
