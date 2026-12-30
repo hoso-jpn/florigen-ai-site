@@ -2,7 +2,7 @@ import Link from "next/link";
 import SiteHead from "../components/SiteHead";
 import SiteContact from "../components/SiteContact";
 import SiteNav from "../components/SiteNav";
-import { phases, currentStatus, updatedAt } from "../data/research";
+import { phases, currentStatus, publishedWork, updatedAt } from "../data/research";
 
 const COLORS = {
   bg: "#0a0f0a",
@@ -296,6 +296,14 @@ export default function RoadmapPage() {
           {/* Current Status */}
           <div style={s.sectionLabel}>— CURRENT STATUS</div>
           <div style={s.card}>
+            <p style={s.cardDesc}>公開済み</p>
+            {publishedWork.map((item) => (
+              <div key={item} style={s.listItem}>
+                <div style={s.listDot} />
+                <span>{item}</span>
+              </div>
+            ))}
+            <p style={{ ...s.cardDesc, marginTop: "16px" }}>進行中</p>
             {currentStatus.map((item) => (
               <div key={item} style={s.listItem}>
                 <div style={s.listDot} />
