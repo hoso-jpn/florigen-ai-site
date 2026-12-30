@@ -75,7 +75,7 @@ OGP画像 `public/og-image.png`（1200×630、`florigen-logo-hero-dark-bg.svg` �
 
 | 変数 | 内容 |
 | --- | --- |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | 表示するメールアドレス（`mailto:` リンク） |
+| `CONTACT_EMAIL` | 問い合わせ先のメールアドレス。画面には `@` を ` [at] ` に置き換えた形だけを出し、`mailto:` リンクは付けない（ブラウザへ送るのは置き換えた形だけ）。古い `NEXT_PUBLIC_CONTACT_EMAIL` も読むが、`CONTACT_EMAIL` へ移す |
 | `NEXT_PUBLIC_CONTACT_URL` | 外部の問い合わせページ（`https://` のみ） |
 | `NEXT_PUBLIC_GISCUS_CATEGORY` / `NEXT_PUBLIC_GISCUS_CATEGORY_ID` | トップのコメント欄（giscus）。両方そろったときだけ表示する。手順は [docs/giscus.md](docs/giscus.md) |
 
