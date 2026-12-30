@@ -139,6 +139,7 @@ await withServer({ user: "", password: "" }, async (request) => {
     // Only the contact form is linked; a leftover email setting shows nothing.
     assert.ok(html.includes(`href="${CONTACT_FORM_FIXTURE}"`), path);
     assert.ok(html.includes("お問い合わせフォーム"), path);
+    assert.ok(html.includes("未公開のデータ、個人情報、秘密情報は書かないでください。"), path);
     assert.doesNotMatch(html, /mailto:|\[at\]|smoke-contact/, path);
     // The comment section, with its public-only notice, is on the top page only.
     if (path === "/") {
@@ -147,6 +148,8 @@ await withServer({ user: "", password: "" }, async (request) => {
       // The broader theme: four research projects side by side, and research highlights in ABOUT.
       for (const name of ["小豆の生育観測", "夜間の形質評価", "遺伝子型と環境の相互作用の解明", "育種ゲノムデータの点検と解析"]) assert.ok(html.includes(name), name);
       assert.ok(html.includes("主な研究実績"));
+      assert.ok(html.includes("現在は、情報交換と、公開データ・公開コードを使う技術検証のご相談を受けています。有償の業務はまだ受け付けていません。"));
+      assert.ok(html.includes("所属先の業務とは別の、個人の活動です。"));
       assert.ok(!html.includes("FIRST GOAL"));
       // The collaboration section opens the form itself, in a new tab.
       assert.match(html, /ご相談は<a href="https:\/\/forms\.gle\/smokeTestForm"[^>]*target="_blank"/);

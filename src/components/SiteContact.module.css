@@ -11,3 +11,5 @@
 @media (max-width: 640px) {
   .inner { padding: 40px 24px 0; }
 }
+
+.note { margin-top: 16px; font-size: 13px; color: #9db59d; line-height: 1.8; }
