@@ -5,14 +5,24 @@ import { once } from "node:events";
 import { createServer } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 
-async function withServer(credentials, check) {
+const PUBLIC_DIST_DIR = ".next-public";
+
+function cleanEnv(extra) {
+  const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1", ...extra };
+  for (const key of ["SITE_PUBLIC", "NEXT_DIST_DIR", "SITE_USER", "SITE_PASSWORD", "SITE_PUBLIC_AT_BUILD", "NEXT_PUBLIC_CONTACT_EMAIL", "NEXT_PUBLIC_CONTACT_URL"]) {
+    if (!(key in extra)) delete env[key];
+  }
+  return env;
+}
+
+async function withServer(credentials, check, extraEnv = {}) {
   const socket = createServer();
   socket.listen(0, "127.0.0.1");
   await once(socket, "listening");
   const port = socket.address().port;
   await new Promise((resolve) => socket.close(resolve));
   const child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], {
-    env: { ...process.env, SITE_USER: credentials.user, SITE_PASSWORD: credentials.password, NEXT_TELEMETRY_DISABLED: "1" },
+    env: cleanEnv({ SITE_USER: credentials.user, SITE_PASSWORD: credentials.password, ...extraEnv }),
     stdio: ["ignore", "pipe", "pipe"],
   });
   const closed = once(child, "close");
@@ -46,7 +56,7 @@ const password = `test:${randomUUID()}`;
 const authorization = `Basic ${Buffer.from(`${user}:${password}`).toString("base64")}`;
 
 await withServer({ user, password }, async (request) => {
-  for (const path of ["/", "/roadmap", "/api/hello", "/favicon.ico-private", "/_next/static-private", "/_next/image-private", "/florigen-app-icon.svg"]) {
+  for (const path of ["/", "/roadmap", "/api/unknown", "/favicon.ico-private", "/_next/static-private", "/_next/image-private", "/florigen-app-icon.svg"]) {
     const response = await request(path);
     assert.equal(response.status, 401, path);
     assert.match(response.headers.get("www-authenticate"), /^Basic /);
@@ -66,6 +76,14 @@ await withServer({ user, password }, async (request) => {
     assert.match(html, /<nav[^>]+aria-label="メインナビゲーション"/);
     assert.ok(html.includes(`href="https://florigen.ai${path}"`));
     assert.match(html, /生育観測/);
+    if (path === "/") assert.match(html, /育種ゲノムデータを解析の前に点検する診断/);
+    // No contact settings in CI: the contact section and its nav link must not render.
+    assert.doesNotMatch(html, /id="contact"|href="#contact"|mailto:/);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+    assert.match(html, /<meta property="og:image" content="https:\/\/florigen.ai\/og-image.png"/);
+  }
+  for (const removed of ["/api/hello", "/next.svg", "/vercel.svg"]) {
+    assert.equal((await request(removed, authorization)).status, 404, removed);
   }
   assert.equal((await request("/favicon.ico")).status, 200);
   assert.equal((await request("/florigen-app-icon.svg", authorization)).status, 200);
@@ -75,4 +93,48 @@ await withServer({ user: "", password: "" }, async (request) => {
   assert.equal((await request("/", authorization)).status, 401);
 });
 
-console.log("Production smoke passed: routes, auth, metadata, assets and missing configuration.");
+// The switch is fixed at build time: setting it only at runtime must not open a private build.
+await withServer({ user, password }, async (request) => {
+  for (const path of ["/", "/sitemap.xml", "/robots.txt", "/og-image.png"]) {
+    assert.equal((await request(path)).status, 401, path);
+  }
+}, { SITE_PUBLIC: "true", SITE_PUBLIC_AT_BUILD: "true" });
+
+// Public variant: build with SITE_PUBLIC=true into a separate directory.
+const build = spawn(process.execPath, ["node_modules/next/dist/bin/next", "build"], {
+  env: cleanEnv({ SITE_PUBLIC: "true", NEXT_DIST_DIR: PUBLIC_DIST_DIR }),
+  stdio: ["ignore", "pipe", "pipe"],
+});
+let buildLogs = "";
+build.stdout.on("data", (data) => { buildLogs += data; });
+build.stderr.on("data", (data) => { buildLogs += data; });
+const [buildCode] = await once(build, "close");
+assert.equal(buildCode, 0, `Public build failed: ${buildLogs}`);
+
+await withServer({ user: "", password: "" }, async (request) => {
+  for (const path of ["/", "/roadmap"]) {
+    const response = await request(path);
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get("www-authenticate"), null, path);
+    assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /noindex/, path);
+    const html = await response.text();
+    assert.doesNotMatch(html, /noindex/, path);
+    assert.ok(html.includes(`href="https://florigen.ai${path}"`), path);
+    assert.match(html, /<meta property="og:image" content="https:\/\/florigen.ai\/og-image.png"/);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
+  }
+  const sitemap = await request("/sitemap.xml");
+  assert.equal(sitemap.status, 200);
+  assert.match(sitemap.headers.get("content-type"), /xml/);
+  const xml = await sitemap.text();
+  assert.ok(xml.includes("<loc>https://florigen.ai/</loc>"));
+  assert.ok(xml.includes("<loc>https://florigen.ai/roadmap</loc>"));
+  const robots = await request("/robots.txt");
+  assert.equal(robots.status, 200);
+  assert.match(await robots.text(), /Sitemap: https:\/\/florigen.ai\/sitemap.xml/);
+  const image = await request("/og-image.png");
+  assert.equal(image.status, 200);
+  assert.equal(image.headers.get("content-type"), "image/png");
+}, { NEXT_DIST_DIR: PUBLIC_DIST_DIR });
+
+console.log("Production smoke passed: routes, auth, metadata, assets, missing configuration and the public build.");
