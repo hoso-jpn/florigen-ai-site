@@ -4,11 +4,11 @@ import { CONTACT_LINKS } from "../lib/contact.mjs";
 import styles from "./SiteNav.module.css";
 
 const links = [
-  ["/#status", "Status"],
-  ["/#mission", "Mission"],
-  ["/roadmap", "Roadmap"],
-  ["/#research", "Research"],
-  ["/#about", "About"],
+  ["/#status", "現状"],
+  ["/#mission", "目指すこと"],
+  ["/roadmap", "ロードマップ"],
+  ["/#research", "研究"],
+  ["/#about", "プロフィール"],
 ];
 
 export default function SiteNav({ roadmap = false }) {
@@ -26,7 +26,7 @@ export default function SiteNav({ roadmap = false }) {
             </Link>
           ))}
           {/* Every page renders SiteContact, so this anchor stays on the current page. */}
-          {CONTACT_LINKS.length > 0 && <a href="#contact">Contact</a>}
+          {CONTACT_LINKS.length > 0 && <a href="#contact">お問い合わせ</a>}
         </div>
       </nav>
     </>
