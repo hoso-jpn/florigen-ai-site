@@ -239,7 +239,7 @@ export default function RoadmapPage() {
           <div style={s.meta}>更新日: <time dateTime={updatedAt}>{updatedAt}</time></div>
 
           {/* Phases */}
-          <div style={{ ...s.sectionLabel, marginTop: "0" }}>— DEVELOPMENT PHASES｜開発の段階</div>
+          <div style={{ ...s.sectionLabel, marginTop: "0" }}>— DEVELOPMENT PHASES</div>
           {phases.map((p) => (
             <div key={`Phase ${p.num}`} style={s.card}>
               <div style={s.cardHeader}>
@@ -252,7 +252,7 @@ export default function RoadmapPage() {
           ))}
 
           {/* Gates */}
-          <div style={s.sectionLabel}>— VALIDATION GATES｜検証の関門</div>
+          <div style={s.sectionLabel}>— VALIDATION GATES</div>
           <p style={s.sectionDesc}>
             観測基準、評価方法、移動時の安全性を順に具体化します。
             実機調達と実圃場検証は、必要な条件と協力体制を確認してから進めます。
@@ -268,7 +268,7 @@ export default function RoadmapPage() {
           ))}
 
           {/* Principles */}
-          <div style={s.sectionLabel}>— ENGINEERING PRINCIPLES｜開発の原則</div>
+          <div style={s.sectionLabel}>— ENGINEERING PRINCIPLES</div>
           {principles.map((p) => (
             <div key={p.key} style={s.card}>
               <div style={{ ...s.cardTitle, marginBottom: "8px", color: COLORS.greenBright, fontSize: "14px", fontFamily: "'Courier New', monospace", letterSpacing: "0.05em" }}>
@@ -279,7 +279,7 @@ export default function RoadmapPage() {
           ))}
 
           {/* Hypotheses */}
-          <div style={s.sectionLabel}>— HYPOTHESES TO VALIDATE｜検証する仮説</div>
+          <div style={s.sectionLabel}>— HYPOTHESES TO VALIDATE</div>
           <p style={s.sectionDesc}>
             以下は現時点の仮説であり、シミュレーションと圃場での検証を通じて反証・修正されうるものです。
             現場の知見によるご指摘を歓迎します。
@@ -294,7 +294,7 @@ export default function RoadmapPage() {
           </div>
 
           {/* Current Status */}
-          <div style={s.sectionLabel}>— CURRENT STATUS｜現在の状況</div>
+          <div style={s.sectionLabel}>— CURRENT STATUS</div>
           <div style={s.card}>
             <p style={s.cardDesc}>公開済み</p>
             {publishedWork.map((item) => (

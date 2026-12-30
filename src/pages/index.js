@@ -483,7 +483,7 @@ export default function FlorigenSite() {
 
           {/* Mission */}
           <Section id="mission" style={{ ...s.section }} className="section">
-            <div style={s.sectionLabel}>— MISSION｜目指すこと</div>
+            <div style={s.sectionLabel}>— MISSION</div>
             <div style={s.missionBlock}>
               <div style={s.missionText}>
                 人間が寝ている間に<br />農地を管理するAIインフラを構築する
@@ -499,7 +499,7 @@ export default function FlorigenSite() {
 
           {/* Technical Principles */}
           <Section style={{ ...s.section, marginBottom: "80px" }} className="section">
-            <div style={s.sectionLabel}>— TECHNICAL PRINCIPLES｜設計の考え方</div>
+            <div style={s.sectionLabel}>— TECHNICAL PRINCIPLES</div>
             <div style={s.grid2} className="grid2">
               {principles.map((p) => (
                 <div key={p.key} style={s.principleCard}>
@@ -527,7 +527,7 @@ export default function FlorigenSite() {
 
           {/* Roadmap */}
           <Section id="roadmap" style={{ ...s.section, marginBottom: "80px" }} className="section">
-            <div style={s.sectionLabel}>— ROADMAP｜ロードマップ</div>
+            <div style={s.sectionLabel}>— ROADMAP</div>
             {phases.map((phase) => (
               <div key={phase.num} style={s.card} className="phase-card">
                 <div style={s.phaseNum}>Phase {phase.num}</div>
@@ -546,7 +546,7 @@ export default function FlorigenSite() {
 
           {/* Research Areas */}
           <Section id="research" style={{ ...s.section, marginBottom: "80px" }} className="section">
-            <div style={s.sectionLabel}>— RESEARCH AREAS｜研究領域</div>
+            <div style={s.sectionLabel}>— RESEARCH AREAS</div>
             <p style={s.sectionDesc}>
               Florigen AIは植物遺伝学から農業ロボティクスまでを横断します。
               研究から実装までを一貫して扱い、農業現場で利用可能な知能システムの構築を目指します。
@@ -576,7 +576,7 @@ export default function FlorigenSite() {
 
           {/* Why Florigen */}
           <Section style={{ ...s.section, marginBottom: "80px" }} className="section">
-            <div style={s.sectionLabel}>— WHY FLORIGEN?｜名前の由来</div>
+            <div style={s.sectionLabel}>— WHY FLORIGEN?</div>
             <p style={{ ...s.sectionDesc, maxWidth: "640px" }}>
               Florigenは植物の開花を制御する全身性シグナルとして知られています。
               植物体内で情報を伝達し、発生と成長を調整するその仕組みに着想を得て、
@@ -589,7 +589,7 @@ export default function FlorigenSite() {
 
           {/* About */}
           <Section id="about" style={{ ...s.section, marginBottom: "80px" }} className="section">
-            <div style={s.sectionLabel}>— ABOUT｜プロフィール</div>
+            <div style={s.sectionLabel}>— ABOUT</div>
             <div style={s.aboutBlock} className="about-block">
               <div style={s.aboutName}>細川 優介（Yusuke Hosokawa）</div>
               <div style={s.aboutRole}>FLORIGEN AI — INITIATOR</div>
