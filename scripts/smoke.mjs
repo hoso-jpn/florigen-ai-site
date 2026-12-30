@@ -76,6 +76,7 @@ await withServer({ user, password }, async (request) => {
     assert.match(html, /<nav[^>]+aria-label="メインナビゲーション"/);
     assert.ok(html.includes(`href="https://florigen.ai${path}"`));
     assert.match(html, /生育観測/);
+    if (path === "/") assert.match(html, /育種ゲノムデータを解析の前に点検する診断/);
     // No contact settings in CI: the contact section and its nav link must not render.
     assert.doesNotMatch(html, /id="contact"|href="#contact"|mailto:/);
     assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
