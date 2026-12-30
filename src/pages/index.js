@@ -4,7 +4,8 @@ import SiteHead from "../components/SiteHead";
 import SiteContact from "../components/SiteContact";
 import SiteComments from "../components/SiteComments";
 import SiteNav from "../components/SiteNav";
-import { phases, currentStatus, publicProjects, updatedAt } from "../data/research";
+import { phases, currentStatus, publishedWork, publicProjects, updatedAt } from "../data/research";
+import { HAS_CONTACT_FORM } from "../lib/contact.mjs";
 
 const COLORS = {
   bg: "#0a0f0a",
@@ -35,6 +36,12 @@ const principles = [
     key: "Physical AI",
     desc: "AIを予測モデルで終わらせない。実世界を観察し、移動し、行動する知能として実装する。",
   },
+];
+
+const collaborationTopics = [
+  "育種の現場での観測・記録の課題についての情報交換",
+  "公開しているゲノム解析コードの技術検証",
+  "圃場での観測試験や共同研究に向けた意見交換",
 ];
 
 const researchAreas = [
@@ -237,6 +244,14 @@ const s = {
     color: COLORS.textMuted,
     lineHeight: 1.7,
   },
+  statusHeading: {
+    fontSize: "11px",
+    fontFamily: "'Courier New', monospace",
+    letterSpacing: "0.2em",
+    color: COLORS.green,
+    fontWeight: "400",
+    marginBottom: "12px",
+  },
   statusDot: {
     width: "6px",
     height: "6px",
@@ -320,7 +335,7 @@ export default function FlorigenSite() {
     <>
       <SiteHead
         title="Florigen AI — 農業Physical AIと育種研究"
-        description="小豆の生育観測・記録を入口に、Offline-firstな農業Physical AIと再現可能なゲノム解析を研究する個人プロジェクト。最初の取り組みとして、育種ゲノムデータの点検を準備しています。"
+        description="小豆の生育観測・記録を入口に、Offline-firstな農業Physical AIと再現可能なゲノム解析を研究する個人プロジェクト。並行して、育種ゲノムデータを解析の前に点検する診断を準備しています。"
       />
 
       <div style={s.page}>
@@ -376,7 +391,7 @@ export default function FlorigenSite() {
               最初の目標は、小豆の生育段階を自動で観測・記録し、育種家の日々の観察を支えることです。
             </p>
             <p style={s.heroDesc}>
-              最初の取り組みとして、育種ゲノムデータを解析の前に点検する診断を準備しています。
+              並行して、育種ゲノムデータを解析の前に点検する診断と、再現できるゲノム解析コードを整えています。
             </p>
           </div>
 
@@ -389,6 +404,14 @@ export default function FlorigenSite() {
               <p style={{ fontSize: "14px", color: COLORS.textMuted, lineHeight: 1.9, marginBottom: "20px" }}>
                 Florigen AIは個人の研究・技術検証プロジェクトです。現在は研究計画と解析基盤の整備を進めています。
               </p>
+              <h3 style={s.statusHeading}>公開済み</h3>
+              {publishedWork.map((item) => (
+                <div key={item} style={s.statusItem}>
+                  <div style={s.statusDot} />
+                  <span>{item}</span>
+                </div>
+              ))}
+              <h3 style={{ ...s.statusHeading, marginTop: "24px" }}>進行中</h3>
               {currentStatus.map((item) => (
                 <div key={item} style={s.statusItem}>
                   <div style={s.statusDot} />
@@ -467,6 +490,7 @@ export default function FlorigenSite() {
             <p style={s.sectionDesc}>
               Florigen AIは植物遺伝学から農業ロボティクスまでを横断します。
               研究から実装までを一貫して扱い、農業現場で利用可能な知能システムの構築を目指します。
+              圃場で見える形質は、遺伝と環境、その組み合わせで決まります。そこで、まず手元で再現・検証できるゲノム解析を整え、次に圃場での稠密な観測へ広げます。
             </p>
             <h2 style={s.sectionTitle}>公開している研究コード</h2>
             <p style={s.phaseDesc}>各リポジトリのREADMEで、実装状況・再現手順・制約を確認できます。</p>
@@ -493,12 +517,26 @@ export default function FlorigenSite() {
           {/* Research Collaboration */}
           <Section style={{ ...s.section, marginBottom: "80px" }} className="section">
             <div style={s.sectionLabel}>— RESEARCH COLLABORATION</div>
-            <h2 style={s.sectionTitle}>共同研究・技術検証に向けた準備を進めています</h2>
-            <p style={s.sectionDesc}>
+            <h2 style={s.sectionTitle}>共同研究・技術検証のご相談をお待ちしています</h2>
+            <p style={{ ...s.sectionDesc, marginBottom: "24px" }}>
               Florigen AIは研究開発プロジェクトです。
               大学・研究機関・農業関連企業との共同研究・技術検証を見据え、
               生育観測・記録と育種評価をつなぐ研究計画を具体化しています。
+              準備の段階から、次のようなご相談を歓迎します。
             </p>
+            <div style={{ maxWidth: "560px" }}>
+              {collaborationTopics.map((item) => (
+                <div key={item} style={s.statusItem}>
+                  <div style={s.statusDot} />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+            {HAS_CONTACT_FORM ? (
+              <p style={{ ...s.phaseDesc, fontSize: "14px", marginTop: "16px" }}>
+                ご相談は<a href="#contact" style={{ color: COLORS.greenBright }}>お問い合わせフォーム</a>からお願いします。
+              </p>
+            ) : null}
           </Section>
 
           {/* Why Florigen */}
@@ -523,7 +561,7 @@ export default function FlorigenSite() {
               <p style={s.aboutDesc}>
                 北海道立総合研究機構において、作物研究および農業データ解析に6年間従事。
                 Plant Genetics・Bioinformatics・Genomic Prediction・Agricultural AIを専門領域とし、
-                現在はAIエンジニアとして実務経験を積みながら、
+                現在はAIエンジニアとして、閉域網やクラウドなど、セキュリティや運用に制約のある環境でのAIシステムの構築・運用に携わりながら、
                 農業向けOffline-first Physical AIの研究開発に取り組んでいます。
               </p>
               <div style={s.links}>
