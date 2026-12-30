@@ -107,6 +107,31 @@ const s = {
     lineHeight: 1.9,
     marginBottom: "16px",
   },
+  heroActions: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "16px 28px",
+    marginTop: "24px",
+  },
+  ctaPrimary: {
+    display: "inline-block",
+    background: COLORS.greenBright,
+    color: COLORS.bg,
+    fontSize: "15px",
+    fontWeight: "700",
+    textDecoration: "none",
+    padding: "14px 28px",
+    borderRadius: "2px",
+    letterSpacing: "0.02em",
+  },
+  ctaSecondary: {
+    fontSize: "13px",
+    color: COLORS.textMuted,
+    textDecoration: "none",
+    borderBottom: `1px solid ${COLORS.border}`,
+    paddingBottom: "2px",
+  },
   divider: {
     width: "48px",
     height: "1px",
@@ -393,6 +418,12 @@ export default function FlorigenSite() {
             <p style={s.heroDesc}>
               並行して、育種ゲノムデータを解析の前に点検する診断と、再現できるゲノム解析コードを整えています。
             </p>
+            <div style={s.heroActions}>
+              {HAS_CONTACT_FORM ? (
+                <a href="#collaboration" style={s.ctaPrimary}>共同研究・技術検証を相談する</a>
+              ) : null}
+              <a href="#research" style={s.ctaSecondary}>公開している研究コードを見る →</a>
+            </div>
           </div>
 
           {/* Current Status */}
@@ -514,31 +545,6 @@ export default function FlorigenSite() {
             <div style={s.divider} />
           </Section>
 
-          {/* Research Collaboration */}
-          <Section style={{ ...s.section, marginBottom: "80px" }} className="section">
-            <div style={s.sectionLabel}>— RESEARCH COLLABORATION</div>
-            <h2 style={s.sectionTitle}>共同研究・技術検証のご相談をお待ちしています</h2>
-            <p style={{ ...s.sectionDesc, marginBottom: "24px" }}>
-              Florigen AIは研究開発プロジェクトです。
-              大学・研究機関・農業関連企業との共同研究・技術検証を見据え、
-              生育観測・記録と育種評価をつなぐ研究計画を具体化しています。
-              準備の段階から、次のようなご相談を歓迎します。
-            </p>
-            <div style={{ maxWidth: "560px" }}>
-              {collaborationTopics.map((item) => (
-                <div key={item} style={s.statusItem}>
-                  <div style={s.statusDot} />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-            {HAS_CONTACT_FORM ? (
-              <p style={{ ...s.phaseDesc, fontSize: "14px", marginTop: "16px" }}>
-                ご相談は<a href="#contact" style={{ color: COLORS.greenBright }}>お問い合わせフォーム</a>からお願いします。
-              </p>
-            ) : null}
-          </Section>
-
           {/* Why Florigen */}
           <Section style={{ ...s.section, marginBottom: "80px" }} className="section">
             <div style={s.sectionLabel}>— WHY FLORIGEN?</div>
@@ -571,6 +577,31 @@ export default function FlorigenSite() {
                 <a href="https://blog.florigen.ai/" style={s.link} target="_blank" rel="noreferrer">Blog</a>
               </div>
             </div>
+          </Section>
+
+          {/* Research Collaboration */}
+          <Section id="collaboration" style={{ ...s.section, marginBottom: "80px" }} className="section">
+            <div style={s.sectionLabel}>— RESEARCH COLLABORATION</div>
+            <h2 style={s.sectionTitle}>共同研究・技術検証のご相談をお待ちしています</h2>
+            <p style={{ ...s.sectionDesc, marginBottom: "24px" }}>
+              Florigen AIは研究開発プロジェクトです。
+              大学・研究機関・農業関連企業との共同研究・技術検証を見据え、
+              生育観測・記録と育種評価をつなぐ研究計画を具体化しています。
+              準備の段階から、次のようなご相談を歓迎します。
+            </p>
+            <div style={{ maxWidth: "560px" }}>
+              {collaborationTopics.map((item) => (
+                <div key={item} style={s.statusItem}>
+                  <div style={s.statusDot} />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+            {HAS_CONTACT_FORM ? (
+              <p style={{ ...s.phaseDesc, fontSize: "14px", marginTop: "16px" }}>
+                ご相談は<a href="#contact" style={{ color: COLORS.greenBright }}>お問い合わせフォーム</a>からお願いします。
+              </p>
+            ) : null}
           </Section>
 
         </main>

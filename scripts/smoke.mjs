@@ -81,6 +81,11 @@ await withServer({ user, password }, async (request) => {
     assert.ok(html.includes(`href="https://florigen.ai${path}"`));
     assert.match(html, /生育観測/);
     if (path === "/") assert.match(html, /育種ゲノムデータを解析の前に点検する診断/);
+    // Without a form there is nothing to consult through: only the code link shows in the hero.
+    if (path === "/") {
+      assert.ok(!html.includes("共同研究・技術検証を相談する"));
+      assert.ok(html.includes("公開している研究コードを見る"));
+    }
     // No contact settings in CI: the contact section and its nav link must not render.
     assert.doesNotMatch(html, /id="contact"|href="#contact"|mailto:/);
     // No giscus settings in CI: no comment section and no third-party script.
@@ -134,6 +139,10 @@ await withServer({ user: "", password: "" }, async (request) => {
     assert.doesNotMatch(html, /mailto:|\[at\]|smoke-contact/, path);
     // The comment section, with its public-only notice, is on the top page only.
     if (path === "/") {
+      // The hero's main button leads to the collaboration topics, just above the form.
+      assert.ok(html.includes('href="#collaboration"'));
+      assert.ok(html.includes("共同研究・技術検証を相談する"));
+      assert.match(html, /id="about"[\s\S]*id="collaboration"[\s\S]*id="contact"/);
       assert.match(html, /id="comments"/);
       assert.ok(html.includes("書いた内容は誰でも読めます。"));
       assert.ok(html.includes("非公開のご相談はお問い合わせフォームからお願いします。"));
